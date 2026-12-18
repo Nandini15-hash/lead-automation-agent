@@ -70,4 +70,11 @@ flowchart TD
 See `docs/evaluation_report.md`. Results are from the offline baseline and gpt-oss models via Groq's free tier. All model runs are single runs on 36 synthetic leads, and the report lists the contamination and rate-limit issues found. Chosen configuration: `LLM_MODEL=openai/gpt-oss-20b`, `PROMPT_VERSION=v3`.
 
 ## AI-assistance disclosure
-An AI assistant (Claude) generated the first draft of the code, dataset, rubric and documents. *[Candidate: edit this to say exactly what you wrote, changed and reviewed.]* The dataset labels were written by the assistant and should be reviewed by a human.
+I used Claude (Anthropic) as a coding assistant, which the brief allows. It drafted the first version of the code, the 36-lead dataset and labels, the rubric, prompts v1 and v2, and the documents. My own work:
+- I set up and ran the project locally on Windows, which exposed a file-encoding bug (the ₹ symbol was misread), now fixed.
+- I configured the Groq provider and debugged the wrong base URL, retired model names, and the daily and per-minute rate limits.
+- I ran the evaluations on gpt-oss-120b and gpt-oss-20b, found that prompt v2's examples overlapped dataset cases, and ran a clean prompt v3.
+- I discarded a run with 12 fallbacks to the rules baseline caused by the rate limit, and kept it as reliability evidence.
+- I ran the 12 tests, ran the demo scenarios, edited prompt v3, and checked the staged files for secrets before pushing.
+
+Limitations: I did not independently review the dataset labels, which were AI-drafted. The labels, rubric, prompts and code share one author. Each model run is a single run on 36 synthetic leads.
