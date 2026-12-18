@@ -1,0 +1,9 @@
+# Mini PRD: Lead qualification agent
+**Users.** (1) Sales owner of a small tech-services firm who wants hot leads fast; (2) the person who today reads every DM and form; (3) the lead, who wants a quick, honest answer.
+**Problem.** Manual triage is slow and inconsistent; hot leads cool while waiting.
+**Automated:** capture and normalisation, extraction, dedup, scoring, status tracking, templated clarifying questions and follow-ups, slot offering, audit trail.
+**Human:** all complaints, legal threats, abuse, requests for a person, injection attempts, identity conflicts, low-confidence scores, model or delivery failures, the actual consultation, pricing and any commitment. The agent never states a price, availability or promise.
+**Handover design:** the lead is set to `Handed Over`, owner `human`; the audit log shows input, extraction, score and reason. Handover acknowledgements are templated and skipped for abusive messages.
+**Success metrics (targets are proposals to validate):** speed-to-lead median < 2 min; hot-lead capture rate (Hot leads that end in a booked meeting or human contact) > 95%; Hot recall ≥ 90% on a human-labelled sample; handover acceptance rate (handovers a human agrees needed) > 70%; duplicate lead rate < 2%; opt-out violations = 0; cost per lead.
+**Risks:** wrong Hot/Cold labels (mitigated by human review of low confidence and weekly sampling); prompt injection (code-owned scoring, sentence stripping, templates); privacy and consent (masked logs, opt-out honoured before any model call, minimal fields); channel policy (Meta messaging windows and opt-in rules, so real sending needs legal review); model outage (rules fallback plus human queue); label drift as the offer changes.
+**Out of scope now:** real Instagram/WhatsApp sending, calendar integration, dashboard, learning from outcomes.
